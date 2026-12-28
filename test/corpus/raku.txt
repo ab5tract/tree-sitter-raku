@@ -1,0 +1,466 @@
+====================
+Comments and Pod
+====================
+# a line
+#`( in brackets ) say 1;
+=begin pod
+=head1 NAME
+Text
+=end pod
+say 2;
+---
+
+(source_file
+  (comment)
+  (comment)
+  (call)
+  (number)
+  (punctuation)
+  (pod_directive)
+  (pod)
+  (pod_directive)
+  (pod_heading)
+  (pod)
+  (pod_directive)
+  (call)
+  (number)
+  (punctuation))
+
+====================
+Declarators
+====================
+use v6.d;
+use strict;
+use Foo::Bar;
+unit class A::B is Base does Role is rw;
+my Int:D $x of Int;
+constant answer = 42;
+enum Colour <red green>;
+multi sub f(Int $n --> Int) { return $n }
+token word { \w+ }
+---
+
+(source_file
+  (import)
+  (version)
+  (punctuation)
+  (import)
+  (pragma)
+  (punctuation)
+  (import)
+  (type)
+  (punctuation)
+  (scope_declarator)
+  (package_declarator)
+  (type)
+  (trait)
+  (type)
+  (trait)
+  (type)
+  (trait)
+  (trait_name)
+  (punctuation)
+  (scope_declarator)
+  (type)
+  (variable)
+  (trait)
+  (type)
+  (punctuation)
+  (scope_declarator)
+  (constant)
+  (operator)
+  (number)
+  (punctuation)
+  (package_declarator)
+  (type)
+  (string)
+  (punctuation)
+  (routine_declarator)
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (type)
+  (variable)
+  (arrow)
+  (type)
+  (punctuation)
+  (punctuation)
+  (control_flow)
+  (variable)
+  (punctuation)
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (escape)
+  (regex_quantifier)
+  (punctuation))
+
+====================
+Variables
+====================
+$x $!x $! $.x $_ $/ $0 $<x> $*OUT $?FILE $^a $:b $=pod ::?CLASS self.x
+---
+
+(source_file
+  (variable)
+  (attribute_variable)
+  (special_variable)
+  (attribute_variable)
+  (special_variable)
+  (special_variable)
+  (special_variable)
+  (variable)
+  (dynamic_variable)
+  (compiler_variable)
+  (placeholder_variable)
+  (placeholder_variable)
+  (variable)
+  (compiler_variable)
+  (self)
+  (operator)
+  (method))
+
+====================
+A placeholder and an operator
+====================
+{ $^a }; $a ^ $b
+---
+
+(source_file
+  (punctuation)
+  (placeholder_variable)
+  (punctuation)
+  (punctuation)
+  (variable)
+  (operator)
+  (variable))
+
+====================
+Stubs
+====================
+sub f { ... }
+sub g { !!! }
+sub h { ??? }
+---
+
+(source_file
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (stub)
+  (punctuation)
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (operator)
+  (operator)
+  (punctuation)
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (stub)
+  (punctuation))
+
+====================
+Sequences and ternaries
+====================
+1 ... 10; $a ?? 1 !! !$x; $a ??^5 !! 0; { !!$x }
+---
+
+(source_file
+  (number)
+  (operator)
+  (number)
+  (punctuation)
+  (variable)
+  (ternary_operator)
+  (number)
+  (ternary_operator)
+  (operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (ternary_operator)
+  (number)
+  (ternary_operator)
+  (number)
+  (punctuation)
+  (punctuation)
+  (operator)
+  (variable)
+  (punctuation))
+
+====================
+Meta operators
+====================
+@a X @b; @a X+ @b; @a »+» @b; [+] @a; @a».x; (1) (<) (2)
+---
+
+(source_file
+  (variable)
+  (word_operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (meta_operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (meta_operator)
+  (operator)
+  (meta_operator)
+  (variable)
+  (punctuation)
+  (meta_operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (meta_operator)
+  (operator)
+  (method)
+  (punctuation)
+  (punctuation)
+  (number)
+  (punctuation)
+  (operator)
+  (punctuation)
+  (number)
+  (punctuation))
+
+====================
+What looks like a meta operator
+====================
+class X { }; «a b»; @a[1]
+---
+
+(source_file
+  (package_declarator)
+  (type)
+  (punctuation)
+  (punctuation)
+  (punctuation)
+  (string)
+  (punctuation)
+  (variable)
+  (punctuation)
+  (number)
+  (punctuation))
+
+====================
+Traits and their names elsewhere
+====================
+sub t is rw { }; is(1, 2); f(:rw)
+---
+
+(source_file
+  (routine_declarator)
+  (function)
+  (trait)
+  (trait_name)
+  (punctuation)
+  (punctuation)
+  (punctuation)
+  (call)
+  (punctuation)
+  (number)
+  (punctuation)
+  (number)
+  (punctuation)
+  (punctuation)
+  (call)
+  (punctuation)
+  (pair_key)
+  (punctuation))
+
+====================
+Pairs and words
+====================
+x => 1; $a x 3; self => 1; start => 1; LAST => 1
+---
+
+(source_file
+  (pair_key)
+  (operator)
+  (number)
+  (punctuation)
+  (variable)
+  (word_operator)
+  (number)
+  (punctuation)
+  (pair_key)
+  (operator)
+  (number)
+  (punctuation)
+  (pair_key)
+  (operator)
+  (number)
+  (punctuation)
+  (pair_key)
+  (operator)
+  (number))
+
+====================
+Phasers and prefixes
+====================
+start { }; LAST { }; if $a { }; $a and $b
+---
+
+(source_file
+  (statement_prefix)
+  (punctuation)
+  (punctuation)
+  (punctuation)
+  (phaser)
+  (punctuation)
+  (punctuation)
+  (punctuation)
+  (control_flow)
+  (variable)
+  (punctuation)
+  (punctuation)
+  (punctuation)
+  (variable)
+  (word_operator)
+  (variable))
+
+====================
+Division, comparison, quotes
+====================
+$a / 2; $a < 3; <a b>; m/ a /
+---
+
+(source_file
+  (variable)
+  (operator)
+  (number)
+  (punctuation)
+  (variable)
+  (operator)
+  (number)
+  (punctuation)
+  (string)
+  (punctuation)
+  (regex)
+  (regex)
+  (regex))
+
+====================
+Regex
+====================
+/ ^ a? ** 2..^5 <[a..z]> :i b+ % ',' << $x <?before b> $ /
+---
+
+(source_file
+  (regex)
+  (regex_anchor)
+  (regex)
+  (regex_quantifier)
+  (regex_quantifier)
+  (number)
+  (regex)
+  (regex)
+  (regex)
+  (number)
+  (character_class)
+  (regex_adverb)
+  (regex)
+  (regex_quantifier)
+  (regex_quantifier)
+  (string)
+  (regex_anchor)
+  (variable)
+  (regex)
+  (call)
+  (regex)
+  (regex)
+  (regex_anchor)
+  (regex))
+
+====================
+Regex declaration and closing anchor
+====================
+rule r { :my $n = 1; ^^ <r>* $$ }
+---
+
+(source_file
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (scope_declarator)
+  (variable)
+  (operator)
+  (number)
+  (punctuation)
+  (regex_anchor)
+  (regex_anchor)
+  (regex)
+  (call)
+  (regex)
+  (regex_quantifier)
+  (regex_anchor)
+  (punctuation))
+
+====================
+Strings
+====================
+"a $x.y() \n @b[0] { $c + 1 }"; q:to/END/;
+  text $x
+  END
+say 'x';
+---
+
+(source_file
+  (string)
+  (variable)
+  (operator)
+  (method)
+  (punctuation)
+  (punctuation)
+  (string)
+  (escape)
+  (string)
+  (variable)
+  (punctuation)
+  (number)
+  (punctuation)
+  (string)
+  (punctuation)
+  (variable)
+  (operator)
+  (number)
+  (punctuation)
+  (string)
+  (punctuation)
+  (string)
+  (punctuation)
+  (string)
+  (string)
+  (call)
+  (string)
+  (punctuation))
+
+====================
+NQP
+====================
+nqp::add_i($a, 1); nqp::null; f(1); LABEL: say 1
+---
+
+(source_file
+  (nqp_op)
+  (punctuation)
+  (variable)
+  (punctuation)
+  (number)
+  (punctuation)
+  (punctuation)
+  (identifier)
+  (punctuation)
+  (call)
+  (punctuation)
+  (number)
+  (punctuation)
+  (punctuation)
+  (label)
+  (operator)
+  (call)
+  (number))

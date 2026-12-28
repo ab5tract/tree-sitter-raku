@@ -1,0 +1,399 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "raku",
+  "rules": {
+    "source_file": {
+      "type": "REPEAT",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_token"
+      }
+    },
+    "_token": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "comment"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pod"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pod_directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pod_heading"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "escape"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "regex"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "regex_quantifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "regex_anchor"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "character_class"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "version"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "attribute_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "placeholder_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "special_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "dynamic_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "compiler_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "self"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "scope_declarator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "routine_declarator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "package_declarator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "import"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pragma"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "phaser"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "trait"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "control_flow"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "statement_prefix"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word_operator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "function"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "method"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "nqp_op"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "constant"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pair_key"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "trait_name"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "regex_adverb"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "label"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "operator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "meta_operator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ternary_operator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "arrow"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "stub"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "punctuation"
+        }
+      ]
+    }
+  },
+  "extras": [
+    {
+      "type": "PATTERN",
+      "value": "\\s"
+    }
+  ],
+  "conflicts": [],
+  "precedences": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "pod"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "pod_directive"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "pod_heading"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "string"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "escape"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "regex"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "regex_quantifier"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "regex_anchor"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "character_class"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "number"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "version"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "variable"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "attribute_variable"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "placeholder_variable"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "special_variable"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "dynamic_variable"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "compiler_variable"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "self"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "scope_declarator"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "routine_declarator"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "package_declarator"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "import"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "pragma"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "phaser"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "trait"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "control_flow"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "statement_prefix"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "word_operator"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "type"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "function"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "call"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "method"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "nqp_op"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "constant"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "pair_key"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "trait_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "regex_adverb"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "label"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "identifier"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "operator"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "meta_operator"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "ternary_operator"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "arrow"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "stub"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "punctuation"
+    }
+  ],
+  "inline": [],
+  "supertypes": [],
+  "reserved": {}
+}

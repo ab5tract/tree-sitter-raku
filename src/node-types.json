@@ -1,0 +1,382 @@
+[
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "arrow",
+          "named": true
+        },
+        {
+          "type": "attribute_variable",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "character_class",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "compiler_variable",
+          "named": true
+        },
+        {
+          "type": "constant",
+          "named": true
+        },
+        {
+          "type": "control_flow",
+          "named": true
+        },
+        {
+          "type": "dynamic_variable",
+          "named": true
+        },
+        {
+          "type": "escape",
+          "named": true
+        },
+        {
+          "type": "function",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "import",
+          "named": true
+        },
+        {
+          "type": "label",
+          "named": true
+        },
+        {
+          "type": "meta_operator",
+          "named": true
+        },
+        {
+          "type": "method",
+          "named": true
+        },
+        {
+          "type": "nqp_op",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "package_declarator",
+          "named": true
+        },
+        {
+          "type": "pair_key",
+          "named": true
+        },
+        {
+          "type": "phaser",
+          "named": true
+        },
+        {
+          "type": "placeholder_variable",
+          "named": true
+        },
+        {
+          "type": "pod",
+          "named": true
+        },
+        {
+          "type": "pod_directive",
+          "named": true
+        },
+        {
+          "type": "pod_heading",
+          "named": true
+        },
+        {
+          "type": "pragma",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "regex",
+          "named": true
+        },
+        {
+          "type": "regex_adverb",
+          "named": true
+        },
+        {
+          "type": "regex_anchor",
+          "named": true
+        },
+        {
+          "type": "regex_quantifier",
+          "named": true
+        },
+        {
+          "type": "routine_declarator",
+          "named": true
+        },
+        {
+          "type": "scope_declarator",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "special_variable",
+          "named": true
+        },
+        {
+          "type": "statement_prefix",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "stub",
+          "named": true
+        },
+        {
+          "type": "ternary_operator",
+          "named": true
+        },
+        {
+          "type": "trait",
+          "named": true
+        },
+        {
+          "type": "trait_name",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "version",
+          "named": true
+        },
+        {
+          "type": "word_operator",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "arrow",
+    "named": true
+  },
+  {
+    "type": "attribute_variable",
+    "named": true
+  },
+  {
+    "type": "call",
+    "named": true
+  },
+  {
+    "type": "character_class",
+    "named": true
+  },
+  {
+    "type": "comment",
+    "named": true
+  },
+  {
+    "type": "compiler_variable",
+    "named": true
+  },
+  {
+    "type": "constant",
+    "named": true
+  },
+  {
+    "type": "control_flow",
+    "named": true
+  },
+  {
+    "type": "dynamic_variable",
+    "named": true
+  },
+  {
+    "type": "escape",
+    "named": true
+  },
+  {
+    "type": "function",
+    "named": true
+  },
+  {
+    "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "import",
+    "named": true
+  },
+  {
+    "type": "label",
+    "named": true
+  },
+  {
+    "type": "meta_operator",
+    "named": true
+  },
+  {
+    "type": "method",
+    "named": true
+  },
+  {
+    "type": "nqp_op",
+    "named": true
+  },
+  {
+    "type": "number",
+    "named": true
+  },
+  {
+    "type": "operator",
+    "named": true
+  },
+  {
+    "type": "package_declarator",
+    "named": true
+  },
+  {
+    "type": "pair_key",
+    "named": true
+  },
+  {
+    "type": "phaser",
+    "named": true
+  },
+  {
+    "type": "placeholder_variable",
+    "named": true
+  },
+  {
+    "type": "pod",
+    "named": true
+  },
+  {
+    "type": "pod_directive",
+    "named": true
+  },
+  {
+    "type": "pod_heading",
+    "named": true
+  },
+  {
+    "type": "pragma",
+    "named": true
+  },
+  {
+    "type": "punctuation",
+    "named": true
+  },
+  {
+    "type": "regex",
+    "named": true
+  },
+  {
+    "type": "regex_adverb",
+    "named": true
+  },
+  {
+    "type": "regex_anchor",
+    "named": true
+  },
+  {
+    "type": "regex_quantifier",
+    "named": true
+  },
+  {
+    "type": "routine_declarator",
+    "named": true
+  },
+  {
+    "type": "scope_declarator",
+    "named": true
+  },
+  {
+    "type": "self",
+    "named": true
+  },
+  {
+    "type": "special_variable",
+    "named": true
+  },
+  {
+    "type": "statement_prefix",
+    "named": true
+  },
+  {
+    "type": "string",
+    "named": true
+  },
+  {
+    "type": "stub",
+    "named": true
+  },
+  {
+    "type": "ternary_operator",
+    "named": true
+  },
+  {
+    "type": "trait",
+    "named": true
+  },
+  {
+    "type": "trait_name",
+    "named": true
+  },
+  {
+    "type": "type",
+    "named": true
+  },
+  {
+    "type": "variable",
+    "named": true
+  },
+  {
+    "type": "version",
+    "named": true
+  },
+  {
+    "type": "word_operator",
+    "named": true
+  }
+]
