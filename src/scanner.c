@@ -121,6 +121,7 @@ enum Kind { C_CODE, C_STRING, C_REGEX, C_POD };
 #define R_QUANT 4  // after "**": a count follows
 #define R_ANGLE 8  // after "<": a rule's name follows
 #define R_BLOCK 16 // a token's, rule's or regex's own block
+#define R_FRESH 32 // nothing of the block has been read
 
 // Code's flags.
 #define K_POSTFIX 1 // a subscript after an interpolated variable
@@ -323,6 +324,10 @@ static enum Pos position(const Scanner *s, bool newline) {
     default: return POS_TERM;
   }
 }
+
+// Whether ?? or !! would be the ternary's here. (is !!$x: a term is due after
+// a call with no parentheses.)
+static bool ternary_due(const Scanner *s, enum Pos pos) { return pos != POS_TERM && s->prev != P_CALL; }
 
 // ------------------------------------------------------------------- words
 
@@ -987,7 +992,7 @@ static int open_string(Scanner *s, TSLexer *l, int32_t open, int32_t close, uint
 static int scan_regex(Scanner *s, TSLexer *l) {
   Ctx *rx = top(s);
   uint8_t was = rx->flags;
-  rx->flags &= (uint8_t)~(R_QUANT | R_ANGLE);
+  rx->flags &= (uint8_t)~(R_QUANT | R_ANGLE | R_FRESH);
   while (is_space(LA) && !AT_EOF()) {
     PASS();
     was &= (uint8_t)~R_ANGLE;
@@ -1177,6 +1182,8 @@ static int scan_regex(Scanner *s, TSLexer *l) {
         END();
         return SPECIAL_VARIABLE;
       }
+      // $(...) is code, not the end of the string.
+      if (n == '(') return OPERATOR;
       int token = VARIABLE;
       if (one_of(n, "!*?")) {
         ADV();
@@ -1231,7 +1238,8 @@ static int scan_regex(Scanner *s, TSLexer *l) {
         rx->flags |= R_QUANT;
       }
       END();
-      return REGEX_QUANTIFIER;
+      // (A proto's {*} repeats nothing.)
+      return (was & R_FRESH) ? OPERATOR : REGEX_QUANTIFIER;
     default: break;
   }
   if (rx->open && c == rx->open && rx->open != '<') {
@@ -2016,8 +2024,9 @@ static int scan_code(Scanner *s, TSLexer *l) {
           if (dots < 4) dots++;
         }
         END();
-        // { ... } is a stub, 1 ... 10 a sequence.
-        return emit_op_as(s, dots == 3 && pos == POS_TERM ? STUB : OPERATOR, c, P_OP);
+        // { ... } is a stub, 1 ... 10 and 1 ^... 10 sequences.
+        bool after_caret = !space && s->last_op == '^';
+        return emit_op_as(s, dots == 3 && pos == POS_TERM && !after_caret ? STUB : OPERATOR, c, P_OP);
       }
       if (n == '=') {
         ADV();
@@ -2133,7 +2142,7 @@ static int scan_code(Scanner *s, TSLexer *l) {
       END();
       if (s->flags & F_REGEX_DECL) {
         s->flags &= (uint8_t)~F_REGEX_DECL;
-        if (push(s, C_REGEX, 0, '}', R_BLOCK)) {
+        if (push(s, C_REGEX, 0, '}', R_BLOCK | R_FRESH)) {
           s->last_op = 0;
           return PUNCTUATION;
         }
@@ -2178,7 +2187,7 @@ static int scan_code(Scanner *s, TSLexer *l) {
         ADV();
         END();
         // The other half of ??, but in !!$x, which is ! twice.
-        if (pos != POS_TERM || is_space(LA)) token = TERNARY_OPERATOR;
+        if (ternary_due(s, pos) || is_space(LA)) token = TERNARY_OPERATOR;
       } else {
         while (LA == '=' || LA == '~') ADV();
       }
@@ -2258,7 +2267,7 @@ static int scan_code(Scanner *s, TSLexer *l) {
     }
     // { ??? } is a stub. (?? before ^5 is read with its "^".)
     if (marks == 3 && len == 3 && pos == POS_TERM) token = STUB;
-    else if (marks == 2 && (pos != POS_TERM || is_space(LA))) token = TERNARY_OPERATOR;
+    else if (marks == 2 && (ternary_due(s, pos) || is_space(LA))) token = TERNARY_OPERATOR;
   }
   END();
   return emit_op_as(s, token, c, P_OP);

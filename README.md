@@ -42,7 +42,7 @@ capture names.
 | `import`, `pragma` | `use` `need`, the `strict` of `use strict` |
 | `phaser`, `statement_prefix`, `control_flow` | `BEGIN` `LEAVE`, `do` `try` `gather`, `if` `for` `return` |
 | `trait`, `trait_name` | `is` `does` `of`, the `rw` of `is rw` |
-| `type`, `function`, `constant`, `label`, `identifier` | `Int:D`, the `f` of `sub f`, the `answer` of `constant answer`, `LOOP:`, any other name |
+| `type`, `function`, `constant`, `label`, `identifier` | `Int:D`, the `f` of `sub f`, the `answer` of `constant answer`, the `LOOP` of `LOOP:`, any other name |
 | `call`, `method`, `nqp_op` | `say 1`, the `elems` of `.elems`, `nqp::add_i(1, 2)` |
 | `pair_key` | the `x` of `x => 1`, `:rw` |
 | `operator`, `word_operator`, `meta_operator`, `ternary_operator` | `+` `(<)`, `eq` `x` `and`, `Z+` `[+]` `»`, `??` `!!` |
@@ -56,7 +56,12 @@ capture names.
 - An operator, a term or a slang that a program declares or imports isn't known
   as one.
 - `!!!` is read as `!!` and `!`, both `operator`, and `<->` as `<` and `->`.
-- The `...` of `R...` is called a `stub`.
+- The `...` of `R...`, `X...` and `Z...` is called a `stub`.
+- In a regex, the `$` of `$.x` and `$^a` is called a `regex_anchor`, and a
+  `%` with nothing before it a `regex_quantifier`.
+- `Seq` straight after a call without parentheses, as in `is-deeply Seq.new(1)`,
+  is called a `word_operator`: `S` before `eq`.
+- The `«` and `»` of `P::«$k»` are called `meta_operator`.
 - No editor has been tried with it, and it hasn't been built for wasm.
 
 ## Changing it

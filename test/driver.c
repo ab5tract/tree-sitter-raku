@@ -125,13 +125,20 @@ static uint32_t below(uint32_t n) {
   return n ? (uint32_t)((seed >> 11) % n) : 0;
 }
 
+// The start of the character this byte is in: half of one is another file.
+static uint32_t char_start(const Text *t, uint32_t i) {
+  while (i > 0 && i < t->len && ((unsigned char)t->data[i] & 0xC0) == 0x80) i--;
+  return i;
+}
+
 static bool edits(const char *path, Text t, TSParser *parser, int rounds) {
   static const char *const PIECES[] = {"/", "<", ">", "'", "\"", "{", "}", "(", ")", "[", "]", "#", "\n", " ", ";", "$x", "»", "«", "q:to/E/;\n", "=begin pod\n", "=end pod\n", "token t {", "!!", "...", "??", "is rw", "\\", "a"};
   TSTree *tree = ts_parser_parse_string(parser, NULL, t.data, t.len);
   bool good = true;
   for (int i = 0; i < rounds && good; i++) {
-    uint32_t from = below(t.len + 1), cut = below(3) ? 0 : below(12);
+    uint32_t from = char_start(&t, below(t.len + 1)), cut = below(3) ? 0 : below(12);
     if (cut > t.len - from) cut = t.len - from;
+    cut = char_start(&t, from + cut) - from;
     const char *piece = below(4) ? PIECES[below(sizeof PIECES / sizeof *PIECES)] : "";
     uint32_t add = (uint32_t)strlen(piece);
     TSInputEdit e = {from, from + cut, from + add, point_at(&t, from), point_at(&t, from + cut), {0, 0}};

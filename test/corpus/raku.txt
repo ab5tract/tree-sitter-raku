@@ -464,3 +464,170 @@ nqp::add_i($a, 1); nqp::null; f(1); LABEL: say 1
   (operator)
   (call)
   (number))
+
+====================
+Not a ternary after a call
+====================
+is !!$x, True; ok ??$x; $a ?? f !! 3
+---
+
+(source_file
+  (call)
+  (operator)
+  (variable)
+  (punctuation)
+  (constant)
+  (punctuation)
+  (call)
+  (operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (ternary_operator)
+  (identifier)
+  (ternary_operator)
+  (number))
+
+====================
+A ternary over several lines
+====================
+$a ~~ { 1 }
+?? { 2 }
+!! 3
+---
+
+(source_file
+  (variable)
+  (operator)
+  (punctuation)
+  (number)
+  (punctuation)
+  (ternary_operator)
+  (punctuation)
+  (number)
+  (punctuation)
+  (ternary_operator)
+  (number))
+
+====================
+Not a stub after a caret
+====================
+1 ^... 5; 1 ^...^ 5; { ... }
+---
+
+(source_file
+  (number)
+  (operator)
+  (operator)
+  (number)
+  (punctuation)
+  (number)
+  (operator)
+  (operator)
+  (operator)
+  (number)
+  (punctuation)
+  (punctuation)
+  (stub)
+  (punctuation))
+
+====================
+A proto's body
+====================
+proto token t {*}
+token u { a* }
+---
+
+(source_file
+  (routine_declarator)
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (regex)
+  (punctuation)
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (regex)
+  (regex_quantifier)
+  (punctuation))
+
+====================
+Dollars in a regex
+====================
+/ $($x) $*A $?B $!c $d $ /
+---
+
+(source_file
+  (regex)
+  (regex)
+  (regex)
+  (variable)
+  (regex)
+  (dynamic_variable)
+  (compiler_variable)
+  (attribute_variable)
+  (variable)
+  (regex_anchor)
+  (regex))
+
+====================
+Arrows
+====================
+for @a -> $x { }; sub f(--> Int) { }
+---
+
+(source_file
+  (control_flow)
+  (variable)
+  (arrow)
+  (variable)
+  (punctuation)
+  (punctuation)
+  (punctuation)
+  (routine_declarator)
+  (function)
+  (punctuation)
+  (arrow)
+  (type)
+  (punctuation)
+  (punctuation)
+  (punctuation))
+
+====================
+Hypers
+====================
+@a <<+>> @b; @a >>+<< @b; @a «+« @b; @a>>.x; @a Xeq @b; @a Rcmp @b
+---
+
+(source_file
+  (variable)
+  (meta_operator)
+  (operator)
+  (meta_operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (meta_operator)
+  (operator)
+  (meta_operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (meta_operator)
+  (operator)
+  (meta_operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (meta_operator)
+  (operator)
+  (method)
+  (punctuation)
+  (variable)
+  (word_operator)
+  (variable)
+  (punctuation)
+  (variable)
+  (word_operator)
+  (variable))
